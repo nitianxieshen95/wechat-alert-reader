@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <title>提醒详情</title>
+  <style>
+    :root { color-scheme: light dark; background: #fff; color: #13281e; font: 17px/1.72 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; }
+    main { max-width: 38rem; margin: 0 auto; padding: max(2rem, env(safe-area-inset-top)) max(1.3rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.3rem, env(safe-area-inset-left)); }
+    h1 { margin: 0 0 1.1rem; font-size: 1.5rem; line-height: 1.36; font-weight: 650; }
+    h1, p { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+    p { margin: 0; color: #2f4137; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #141a16; color: #f0f5f2; }
+      p { color: #d0d9d4; }
+    }
+  </style>
+  <script defer src="./pako-inflate-2.1.0.min.js"></script>
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <main>
+    <h1 id="title">提醒详情</h1>
+    <p id="body"></p>
+    <noscript>请允许微信浏览器运行 JavaScript，以读取这条提醒。</noscript>
+  </main>
+</body>
+</html>
