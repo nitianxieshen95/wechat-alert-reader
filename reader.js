@@ -179,10 +179,54 @@
     content.append(nav, ...panels);
   }
 
+  function alertFields(lines) {
+    const fields = element('div', 'alert-fields');
+    for (const line of lines) {
+      const [label, value] = labelAndValue(line);
+      if (!label) {
+        fields.append(appendText(element('p'), line));
+        continue;
+      }
+      const row = element('dl', 'alert-row');
+      const compact = label.length <= 8 && value.length <= 19;
+      if (compact) row.classList.add('compact');
+      const amount = /^[+−-]?[\d,.]+\s*(%|U?SDT|ETH|BTC|倍|万|万 USDT)?$/.test(value);
+      row.append(element('dt', '', label), appendText(element('dd', amount ? 'amount' : '', ''), value));
+      fields.append(row);
+    }
+    return fields;
+  }
+
+  function alertDetail(title, items) {
+    const [timestamp, conclusion, ...notes] = items[0].lines;
+    const article = element('article', 'alert');
+    const heading = element('header');
+    const severity = /^\[(P[0-3])\]\s*(.+)$/.exec(title);
+    if (severity) heading.append(element('span', 'priority', severity[1]));
+    heading.append(element('span', 'date', labelAndValue(timestamp)[1]));
+    article.append(heading, element('h1', '', severity ? severity[2] : title),
+                   appendText(element('p', 'alert-lead'), conclusion));
+    if (notes.length) article.append(alertFields(notes));
+    const panel = element('div', 'panel');
+    for (const item of items.slice(1)) {
+      const collapsible = /^(数据依据|来源与说明|计算口径|数据来源)$/.test(item.title);
+      const section = collapsible ? disclosure(item.title) : element('section');
+      if (!collapsible) section.append(element('h2', '', item.title));
+      section.append(alertFields(item.lines));
+      panel.append(section);
+    }
+    if (panel.childElementCount) article.append(panel);
+    content.append(article);
+  }
+
   function display(title, message) {
     document.title = title;
     content.replaceChildren();
     const items = sections(message);
+    if (items[0].lines[0]?.startsWith('事件时间　') && items[0].lines[1]) {
+      alertDetail(title, items);
+      return;
+    }
     const coins = items.filter(s => /^(BTC|ETH) 永续合约$/.test(s.title) && s.lines.length);
     if (coins.length && items[0].lines.length >= 2) { report(title, items, coins); return; }
     content.append(element('h1', '', title));

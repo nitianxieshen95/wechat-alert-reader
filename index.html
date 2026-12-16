@@ -64,10 +64,32 @@
     .sources { margin:.6rem 0; }
     .plain { white-space:pre-wrap; }
     .plain p { margin-top:.85rem; }
+    .alert { font-variant-numeric:tabular-nums; }
+    .alert header { display:flex; align-items:center; gap:.65rem; margin-bottom:.75rem; }
+    .alert .date { margin:0; }
+    .priority { border-radius:6px; padding:.12rem .48rem; font-size:.8rem; font-weight:720; background:#fce8d7; color:#863c10; }
+    .alert h1 { font-size:clamp(1.4rem,5.6vw,1.9rem); line-height:1.38; text-wrap:balance; }
+    .alert-lead { font-size:1.05rem; line-height:1.65; margin-top:.65rem; }
+    .alert .panel { margin-top:1.1rem; padding:0 clamp(.9rem,4vw,1.4rem); }
+    .alert .panel>section { padding:1rem 0; }
+    .alert .panel>section+section { border-top:1px solid var(--line); }
+    .alert .panel>details { margin:0; }
+    .alert .panel>details:first-child { border-top:0; }
+    .alert details .alert-fields { padding-bottom:.95rem; }
+    .alert h2 { font-size:1.04rem; letter-spacing:.015em; margin-bottom:.5rem; }
+    .alert-fields { display:grid; gap:.55rem; }
+    .alert>.alert-fields { margin-top:.7rem; }
+    .alert-row.compact { display:flex; align-items:baseline; justify-content:space-between; gap:.75rem; }
+    .alert-row.compact dt { flex-shrink:0; }
+    .alert-row.compact dd { text-align:right; }
+    .alert-row dt { font-size:.88rem; }
+    .alert-row .amount { font-size:1.07rem; font-weight:650; line-height:1.45; }
+    .alert .alert-fields a { display:inline-block; padding:.2rem 0; }
+    @media (prefers-color-scheme:dark) { .priority { background:#4c3020; color:#ffc396; } }
     @media (min-width:600px) { main { padding-top:2.8rem; } .panel { padding:1.4rem 1.6rem; } }
   </style>
   <script defer src="./pako-inflate-2.1.0.min.js"></script>
-  <script defer src="./reader.js?v=20261210-layout"></script>
+  <script defer src="./reader.js?v=20261216-alert"></script>
 </head>
 <body>
   <main>
